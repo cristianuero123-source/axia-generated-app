@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>María - Asistente Amigable</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.13.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@2.2.0/dist/speech-commands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/universal-sentence-encoder@2.2.0/dist/universal-sentence-encoder.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #444;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+        .chat-container {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        .chat-message span {
+            font-weight: bold;
+        }
+        .input-container {
+            padding: 10px;
+            border-top: 1px solid #ccc;
+        }
+        .input-container input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .input-container button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .input-container button:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>María - Asistente Amigable</h1>
+        </div>
+        <div class="chat-container" id="chat-container">
+            <div class="chat-message">
+                <span>María:</span> Hola, ¿en qué puedo ayudarte?
+            </div>
+        </div>
+        <div class="input-container">
+            <input type="text" id="input" placeholder="Escribe un mensaje...">
+            <button id="send-button">Enviar</button>
+        </div>
+    </div>
+    <script>
+        const chatContainer = document.getElementById('chat-container');
+        const input = document.getElementById('input');
+        const sendButton = document.getElementById('send-button');
+
+        let maria = {
+            name: 'María',
+            messages: []
+        };
+
+        let user = {
+            name: 'Usuario',
+            messages: []
+        };
+
+        sendButton.addEventListener('click', () => {
+            const message = input.value.trim();
+            if (message !== '') {
+                user.messages.push(message);
+                maria.messages.push(responseMessage(message));
+                renderChat();
+                input.value = '';
+            }
+        });
+
+        function responseMessage(message) {
+            const messages = [
+                'Hola, ¿en qué puedo ayudarte?',
+                'Estoy aquí para ayudarte, ¿qué necesitas?',
+                '¿Cómo puedo ayudarte hoy?',
+                'Estoy lista para ayudarte, ¿qué pasa?',
+                '¿En qué puedo ayudarte hoy?'
+            ];
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            return messages[randomIndex];
+        }
+
+        function renderChat() {
+            chatContainer.innerHTML = '';
+            user.messages.forEach((message, index) => {
+                const chatMessage = document.createElement('div');
+                chatMessage.classList.add('chat-message');
+                chatMessage.innerHTML = `<span>${user.name}:</span> ${message}`;
+                chatContainer.appendChild(chatMessage);
+            });
+            maria.messages.forEach((message, index) => {
+                const chatMessage = document.createElement('div');
+                chatMessage.classList.add('chat-message');
+                chatMessage.innerHTML = `<span>${maria.name}:</span> ${message}`;
+                chatContainer.appendChild(chatMessage);
+            });
+        }
+    </script>
+</body>
+</html>
